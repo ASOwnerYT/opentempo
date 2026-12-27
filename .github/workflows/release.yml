@@ -1,0 +1,127 @@
+name: Build & Release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS (Apple Silicon)
+            os: macos-14
+            target: aarch64-apple-darwin
+            artifact: OpenTempo-macos-arm64.zip
+          - name: macOS (Intel)
+            os: macos-14
+            target: x86_64-apple-darwin
+            artifact: OpenTempo-macos-x86_64.zip
+          - name: Windows (x64)
+            os: windows-latest
+            target: x86_64-pc-windows-msvc
+            artifact: OpenTempo-windows-x86_64.zip
+          - name: Linux (x64)
+            os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            artifact: OpenTempo-linux-x86_64.tar.gz
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Install Linux system libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            pkg-config \
+            libudev-dev \
+            libdbus-1-dev \
+            libgtk-3-dev \
+            libayatana-appindicator3-dev \
+            libxdo-dev \
+            libxcb-render0-dev \
+            libxcb-shape0-dev \
+            libxcb-xfixes0-dev \
+            libxkbcommon-dev \
+            libwayland-dev \
+            libgl1-mesa-dev
+
+      - name: Run unit tests
+        if: matrix.target != 'x86_64-apple-darwin'
+        run: cargo test --locked --target ${{ matrix.target }}
+
+      - name: Build release binary
+        run: cargo build --release --locked --target ${{ matrix.target }}
+
+      - name: Package macOS .app bundle
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          mkdir -p dist/OpenTempo.app/Contents/MacOS
+          cp "target/${{ matrix.target }}/release/opentempo" dist/OpenTempo.app/Contents/MacOS/opentempo
+          cp Info.plist dist/OpenTempo.app/Contents/Info.plist
+          codesign --force --deep --sign - --identifier org.opentempo.app dist/OpenTempo.app
+          (cd dist && ditto -c -k --sequesterRsrc --keepParent OpenTempo.app "../${{ matrix.artifact }}")
+
+      - name: Package Windows zip
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item "target\${{ matrix.target }}\release\opentempo.exe" dist\
+          Copy-Item README.md, LICENSE dist\
+          Compress-Archive -Path dist\* -DestinationPath "${{ matrix.artifact }}" -Force
+
+      - name: Package Linux tar.gz
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          mkdir -p dist/opentempo
+          cp "target/${{ matrix.target }}/release/opentempo" dist/opentempo/
+          cp README.md LICENSE dist/opentempo/
+          printf 'SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2d99", MODE="0666"\n' > dist/opentempo/99-edifier-opentempo.rules
+          tar -czf "${{ matrix.artifact }}" -C dist opentempo
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.artifact }}
+
+  release:
+    name: Publish GitHub Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: release-assets/*

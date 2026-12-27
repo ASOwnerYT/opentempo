@@ -17,6 +17,26 @@ A lightweight, open-source, cross-platform desktop application (Windows, macOS, 
 - **Native System Tray / Menu Bar**: Native macOS menu bar, Windows system tray, and Linux StatusNotifier icon with quick-switch submenus for Noise Control, Sound Scene Mode, and Equalizer.
 - **App Preferences**: Persistent settings for Start on Login, Minimize to Tray, Connect USB on Startup, Connect Bluetooth on Startup, and Developer Mode (for live USB/BLE packet inspection and protocol info).
 
+## Supported Devices
+
+### Headphones & Dongles
+- Edifier ES850NB
+- Edifier Halo Space (untested)
+- Edifier Halo Space Dongle (untested)
+- Edifier Evo Space (untested)
+
+### Soundbars & Speakers
+- Edifier Halo Soundbar (untested)
+- Edifier Halo Soundbar Max (untested)
+- Edifier M30 Plus (untested)
+- Edifier M30SW (untested)
+- Edifier QS30 (untested)
+- Edifier Halo 2.0 SE (untested)
+- Edifier QR30 (untested)
+
+### Other Edifier ConneX Bluetooth Devices
+Other Edifier headphones, earbuds, and speakers that use the Edifier ConneX Bluetooth LE protocol (`4809*` GATT service) — such as the W820NB, W830NB, WH700NB, WH950NB, NeoBuds, STAX Spirit, S880DB MKII, and M60 series — may also work over Bluetooth (untested).
+
 ## Build & Run
 
 Requires [Rust](https://rustup.rs/).
