@@ -1,0 +1,38 @@
+[package]
+name = "opentempo"
+version = "0.1.0"
+edition = "2021"
+description = "Lightweight, open-source cross-platform controller for Edifier USB and Bluetooth audio devices"
+license = "MIT"
+
+[dependencies]
+eframe = { version = "0.31", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
+egui = "0.31"
+egui_extras = { version = "0.31", default-features = false, features = ["svg"] }
+winit = "0.30"
+png = "0.17"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+btleplug = "0.11"
+tokio = { version = "1", features = ["rt-multi-thread", "time", "sync", "macros"] }
+futures = "0.3"
+uuid = "1"
+tray-icon = "0.19"
+resvg = "0.37"
+tiny-skia = "0.11"
+usvg = "0.37"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+hidapi = { version = "2.6", default-features = false, features = ["macos-shared-device"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+hidapi = { version = "2.6", default-features = false }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+hidapi = { version = "2.6", default-features = false, features = ["linux-static-hidraw"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

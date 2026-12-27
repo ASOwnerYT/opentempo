@@ -1,0 +1,6 @@
+/target/
+/shots/
+.DS_Store
+*.swp
+*.swo
+*~

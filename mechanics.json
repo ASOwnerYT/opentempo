@@ -1,0 +1,306 @@
+{
+  "version": 1,
+  "values": [
+    {
+      "name": "macho_entry_point",
+      "group": "binary",
+      "value": "0x1000023b4",
+      "source": "Mach-O __TEXT,__text entryoff 9140"
+    },
+    {
+      "name": "macho_text_size",
+      "group": "binary",
+      "value": 28248,
+      "unit": "bytes",
+      "source": "Mach-O __TEXT,__text 0x1000023b4..0x10000920c"
+    },
+    {
+      "name": "pyinstaller_pkg_start",
+      "group": "binary",
+      "value": "0x169d8",
+      "source": "PyInstaller CArchive cookie at file offset 0x20f73e5"
+    },
+    {
+      "name": "usb_vendor_id",
+      "group": "usb_hid",
+      "value": 11673,
+      "unit": "uint16",
+      "source": "interface/devices/edifier_device.py ECDevice.__init__ (0x2D99)"
+    },
+    {
+      "name": "hid_usage_page_primary",
+      "group": "usb_hid",
+      "value": 65300,
+      "unit": "uint16",
+      "source": "driver/usb_discovery.py _PRIVATE_HID_PAGES (0xFF14)"
+    },
+    {
+      "name": "hid_usage_page_fallback",
+      "group": "usb_hid",
+      "value": 65280,
+      "unit": "uint16",
+      "source": "driver/usb_discovery.py _PRIVATE_HID_PAGES (0xFF00)"
+    },
+    {
+      "name": "ep0_pid",
+      "group": "usb_hid",
+      "value": 57652,
+      "unit": "uint16",
+      "source": "driver/usb_discovery.py EP0_PIDS (0xE134)"
+    },
+    {
+      "name": "hid_report_length",
+      "group": "usb_hid",
+      "value": 64,
+      "unit": "bytes",
+      "source": "driver/edifier_driver.py MAX_SEND_LENGTH"
+    },
+    {
+      "name": "tx_report_id",
+      "group": "protocol",
+      "value": 46,
+      "unit": "uint8",
+      "source": "driver/edifier_driver.py COMMON (0x2E)"
+    },
+    {
+      "name": "tx_header_byte",
+      "group": "protocol",
+      "value": 170,
+      "unit": "uint8",
+      "source": "driver/edifier_driver.py HEADER (0xAA)"
+    },
+    {
+      "name": "rx_report_id_primary",
+      "group": "protocol",
+      "value": 47,
+      "unit": "uint8",
+      "source": "driver/common.py CmdReport.__init__ L43 (0x2F)"
+    },
+    {
+      "name": "rx_report_id_alt",
+      "group": "protocol",
+      "value": 85,
+      "unit": "uint8",
+      "source": "driver/common.py CmdReport.__init__ L43 (0x55)"
+    },
+    {
+      "name": "channel_primary_code",
+      "group": "protocol",
+      "value": 236,
+      "unit": "uint8",
+      "source": "driver/edifier_driver.py DEVICE_TYPES[0] (0xEC)"
+    },
+    {
+      "name": "channel_extended_code",
+      "group": "protocol",
+      "value": 237,
+      "unit": "uint8",
+      "source": "driver/edifier_driver.py DEVICE_TYPES[1] (0xED)"
+    },
+    {
+      "name": "encryption_xor_key",
+      "group": "protocol",
+      "value": 165,
+      "unit": "uint8",
+      "source": "driver/common.py encrypt L161 (0xA5)"
+    },
+    {
+      "name": "xtea_delta",
+      "group": "protocol",
+      "value": 2654435769,
+      "unit": "uint32",
+      "source": "driver/XteaCrypto.py XTEA_DELTA (0x9E3779B9)"
+    },
+    {
+      "name": "cmd_base_info",
+      "group": "commands",
+      "value": 101,
+      "unit": "uint8",
+      "source": "driver/edifier_driver.py CommandIndexType.CM_65 (0x65)"
+    },
+    {
+      "name": "cmd_anc_set",
+      "group": "commands",
+      "value": 193,
+      "unit": "uint8",
+      "source": "driver/edifier_driver.py CommandIndexType.CM_C1 (0xC1)"
+    },
+    {
+      "name": "cmd_eq_preset_set",
+      "group": "commands",
+      "value": 196,
+      "unit": "uint8",
+      "source": "driver/edifier_driver.py CommandIndexType.CM_C4 (0xC4)"
+    },
+    {
+      "name": "cmd_custom_eq_set",
+      "group": "commands",
+      "value": 68,
+      "unit": "uint8",
+      "source": "driver/edifier_driver.py CommandIndexType.CM_44 (0x44)"
+    },
+    {
+      "name": "cmd_volume_set",
+      "group": "commands",
+      "value": 103,
+      "unit": "uint8",
+      "source": "driver/edifier_driver.py CommandIndexType.CM_67 (0x67)"
+    },
+    {
+      "name": "cmd_ambient_light_set",
+      "group": "commands",
+      "value": 107,
+      "unit": "uint8",
+      "source": "driver/edifier_driver.py CommandIndexType.CM_6B (0x6B)"
+    },
+    {
+      "name": "cmd_sound_mode_set",
+      "group": "commands",
+      "value": 9,
+      "unit": "uint8",
+      "source": "driver/edifier_driver.py CommandIndexType.CM_09 (0x09)"
+    },
+    {
+      "name": "cmd_input_source_set",
+      "group": "commands",
+      "value": 98,
+      "unit": "uint8",
+      "source": "resource/json/source/Command.json (0x62)"
+    },
+    {
+      "name": "cmd_auto_shutdown_set",
+      "group": "commands",
+      "value": 209,
+      "unit": "uint8",
+      "source": "driver/edifier_driver.py CommandIndexType.CM_D1 (0xD1)"
+    },
+    {
+      "name": "peak_notch_high_gain_threshold",
+      "group": "audio_eq",
+      "value": 6.0,
+      "unit": "dB",
+      "source": "app/utils/customEQFilter.py PeakNotch.design L67"
+    },
+    {
+      "name": "shelf_fixed_q",
+      "group": "audio_eq",
+      "value": 0.70710678,
+      "unit": "Q",
+      "source": "app/utils/customEQFilter.py TrebleFilter.design L108 (1/sqrt(2))"
+    },
+    {
+      "name": "lpf_hpf_butterworth_q",
+      "group": "audio_eq",
+      "value": 1.41421356,
+      "unit": "Q",
+      "source": "app/utils/customEQFilter.py LowPass.design L169 / HighPass.design L196 (sqrt(2))"
+    },
+    {
+      "name": "eq_4band_min_gain",
+      "group": "audio_eq",
+      "value": -6.0,
+      "unit": "dB",
+      "source": "app/config/product_support_ec_config.py get_device_eq_diy_option_by_device_index"
+    },
+    {
+      "name": "eq_4band_max_gain",
+      "group": "audio_eq",
+      "value": 6.0,
+      "unit": "dB",
+      "source": "app/config/product_support_ec_config.py get_device_eq_diy_option_by_device_index"
+    },
+    {
+      "name": "eq_4band_min_q",
+      "group": "audio_eq",
+      "value": 0.5,
+      "unit": "Q",
+      "source": "app/config/product_support_ec_config.py get_device_eq_diy_option_by_device_index"
+    },
+    {
+      "name": "eq_4band_max_q",
+      "group": "audio_eq",
+      "value": 2.0,
+      "unit": "Q",
+      "source": "app/config/product_support_ec_config.py get_device_eq_diy_option_by_device_index"
+    },
+    {
+      "name": "eq_4band_default_q",
+      "group": "audio_eq",
+      "value": 0.7,
+      "unit": "Q",
+      "source": "app/config/product_support_ec_config.py get_device_eq_diy_option_by_device_index"
+    },
+    {
+      "name": "bass_min_level",
+      "group": "audio_eq",
+      "value": -6,
+      "unit": "dB",
+      "source": "app/config/product_support_ec_config.py get_bass_config_by_index"
+    },
+    {
+      "name": "bass_max_level",
+      "group": "audio_eq",
+      "value": 6,
+      "unit": "dB",
+      "source": "app/config/product_support_ec_config.py get_bass_config_by_index"
+    },
+    {
+      "name": "light_brightness_max",
+      "group": "lighting",
+      "value": 100,
+      "unit": "percent",
+      "source": "app/config/product_support_ec_config.py get_light_effect_by_device_index"
+    },
+    {
+      "name": "light_speed_max",
+      "group": "lighting",
+      "value": 10,
+      "unit": "level",
+      "source": "app/config/product_support_ec_config.py get_light_effect_by_device_index"
+    },
+    {
+      "name": "ui_window_bg",
+      "group": "ui_theme",
+      "value": "#141414",
+      "source": "app/config/ui_color_config.py WINDOW_BACKGROUND_COLOR"
+    },
+    {
+      "name": "ui_content_bg",
+      "group": "ui_theme",
+      "value": "#212121",
+      "source": "app/config/ui_color_config.py CONTENT_BACKGROUND_COLOR"
+    },
+    {
+      "name": "ui_card_bg",
+      "group": "ui_theme",
+      "value": "#22252C",
+      "source": "app/config/ui_color_config.py CONTENT_BLOCK_BACKGROUND_COLOR"
+    },
+    {
+      "name": "ui_accent_gold",
+      "group": "ui_theme",
+      "value": "#F2B375",
+      "source": "app/config/ui_color_config.py FONT_SELECTED_COLOR"
+    },
+    {
+      "name": "ui_accent_lime",
+      "group": "ui_theme",
+      "value": "#A1E65D",
+      "source": "app/config/ui_color_config.py HZ_TAB_SELECTED_TEXT_COLOR"
+    },
+    {
+      "name": "ui_sidebar_width",
+      "group": "ui_layout",
+      "value": 160,
+      "unit": "px",
+      "source": "app/config/ui_frame_config.py MAIN_SIDE_NAVIGATION_BAR_WIDTH"
+    },
+    {
+      "name": "ui_topbar_height",
+      "group": "ui_layout",
+      "value": 80,
+      "unit": "px",
+      "source": "app/config/ui_frame_config.py TOP_TITLE_BAR_HEIGHT"
+    }
+  ]
+}

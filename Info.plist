@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key>
+    <string>org.opentempo.app</string>
+    <key>CFBundleName</key>
+    <string>OpenTempo</string>
+    <key>CFBundleDisplayName</key>
+    <string>OpenTempo</string>
+    <key>CFBundleExecutable</key>
+    <string>opentempo</string>
+    <key>CFBundleVersion</key>
+    <string>0.1.0</string>
+    <key>CFBundleShortVersionString</key>
+    <string>0.1.0</string>
+    <key>NSBluetoothAlwaysUsageDescription</key>
+    <string>OpenTempo uses Bluetooth to discover and control your Edifier audio devices.</string>
+    <key>NSBluetoothPeripheralUsageDescription</key>
+    <string>OpenTempo uses Bluetooth to discover and control your Edifier audio devices.</string>
+</dict>
+</plist>
